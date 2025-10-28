@@ -1,5 +1,15 @@
+import Home from "./components/Home";
+import Navbar from "./components/Navbar";
+
 const App = () => {
-  return <div>App</div>;
+  return (
+    <div className="app">
+      <Navbar />
+      <div className="content">
+        <Home />
+      </div>
+    </div>
+  );
 };
 
 export default App;
