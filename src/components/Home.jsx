@@ -4,9 +4,18 @@ import BlogList from "./BlogList";
 
 const Home = () => {
   const [blogs, setBlogs] = useState(blogPosts);
+
+  const handleDeleteBlog = (id) => {
+    const filteredBlog = blogs.filter((blog) => blog.id !== id);
+    setBlogs(filteredBlog);
+  };
   return (
     <div className="home">
-      <BlogList blogs={blogs} />
+      <BlogList
+        blogs={blogs}
+        title="All Blogs!"
+        handleDeleteBlog={handleDeleteBlog}
+      />
     </div>
   );
 };
