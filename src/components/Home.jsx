@@ -1,21 +1,36 @@
-import { useState } from "react";
-import { blogPosts } from "../utils/data";
+import { useEffect, useState } from "react";
+
 import BlogList from "./BlogList";
 
 const Home = () => {
-  const [blogs, setBlogs] = useState(blogPosts);
+  const [blogs, setBlogs] = useState([]);
+  const [isPending, setIsPending] = useState(true);
+  const [error, setError] = useState(null);
 
-  const handleDeleteBlog = (id) => {
-    const filteredBlog = blogs.filter((blog) => blog.id !== id);
-    setBlogs(filteredBlog);
-  };
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("http://localhost:8000/blogs");
+        if (!response.ok)
+          throw Error("Could not fetch data from that resource!!!");
+        const data = await response.json();
+        setBlogs(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setIsPending(false);
+      }
+    };
+
+    setTimeout(() => {
+      fetchData();
+    }, 1000);
+  }, []);
+
   return (
     <div className="home">
-      <BlogList
-        blogs={blogs}
-        title="All Blogs!"
-        handleDeleteBlog={handleDeleteBlog}
-      />
+      {error && <p>{error}</p>}
+      {isPending ? <div>Loading Blogs...</div> : <BlogList blogs={blogs} />}
     </div>
   );
 };
